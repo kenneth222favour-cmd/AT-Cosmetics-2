@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.T Cosmetics — Luxury Beauty</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --gold: #c9a96e;
+      --gold-light: #e8cfa0;
+      --gold-dim: #8a6e44;
+      --black: #06060a;
+      --black-2: #0d0d14;
+      --surface: #111118;
+      --surface-2: #18181f;
+      --border: rgba(201,169,110,0.15);
+      --text: #f0ece4;
+      --text-muted: #7a7670;
+      --text-dim: #4a4840;
+    }
+
+    *, *::before, *::after {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── CURSOR ─── */
+    * { cursor: none !important; }
+    #cursor {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+    #cursor-ring {
+      position: fixed;
+      width: 32px; height: 32px;
+      border: 1px solid rgba(201,169,110,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      transition: all 0.18s ease;
+    }
+
+    /* ─── LOADER ─── */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--black);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 99990;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-line {
+      width: 1px;
+      height: 0;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      animation: lineDraw 1.6s ease forwards;
+      margin-bottom: 40px;
+    }
+    @keyframes lineDraw {
+      to { height: 120px; }
+    }
+    .loader-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      opacity: 0;
+      animation: fadeIn 0.6s 1.2s ease forwards;
+    }
+    .loader-sub {
+      font-size: 0.62rem;
+      letter-spacing: 0.5em;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 0.6s 1.6s ease forwards;
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 2px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0;
+      width: 100%; z-index: 1000;
+      padding: 28px 6vw;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: padding 0.4s ease, background 0.4s ease;
+    }
+    nav.scrolled {
+      padding: 18px 6vw;
+      background: rgba(6,6,10,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 400;
+    }
+    .nav-logo span { font-style: italic; }
+    .nav-links {
+      display: flex; gap: 48px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      padding: 12px 28px;
+      background: transparent;
+      cursor: none;
+      transition: all 0.3s ease;
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+    }
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .nav-mobile-btn {
+      display: none;
+      background: none; border: none;
+      color: var(--gold); font-size: 1.2rem;
+    }
+    .nav-mobile-menu {
+      display: none;
+      position: fixed; inset: 0;
+      background: var(--black);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+    .nav-mobile-menu.open { display: flex; }
+    .nav-mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
+    }
+    .nav-mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute; top: 28px; right: 6vw;
+      background: none; border: none;
+      color: var(--text-muted); font-size: 1.2rem;
+    }
+
+    /* ─── HERO ─── */
+    #home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 6vw 10vh;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: slideUp 0.8s 2.2s ease forwards;
+    }
+    .hero-eyebrow-line {
+      width: 40px; height: 1px;
+      background: var(--gold);
+    }
+    .hero-eyebrow span {
+      font-size: 0.6rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 6.5vw, 7rem);
+      font-weight: 300;
+      line-height: 1.0;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: slideUp 0.8s 2.4s ease forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 2;
+      max-width: 400px;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: slideUp 0.8s 2.6s ease forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 20px; flex-wrap: wrap;
+      opacity: 0;
+      animation: slideUp 0.8s 2.8s ease forwards;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      padding: 16px 40px;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border: none;
+      cursor: none;
+      transition: all 0.3s ease;
+      font-family: 'Jost', sans-serif;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 16px 40px;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 400;
+      border: 1px solid rgba(255,255,255,0.1);
+      cursor: none;
+      transition: all 0.3s ease;
+      font-family: 'Jost', sans-serif;
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold-dim);
+      color: var(--gold);
+    }
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.7) contrast(1.05);
+    }
+    .hero-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--black) 0%, transparent 40%);
+    }
+    .hero-img-overlay-bottom {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--black) 0%, transparent 30%);
+    }
+    .hero-counter {
+      position: absolute;
+      bottom: 10vh; right: 6vw;
+      text-align: right;
+      opacity: 0;
+      animation: fadeIn 0.8s 3s ease forwards;
+    }
+    .hero-counter-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      color: var(--gold);
+      font-weight: 300;
+      line-height: 1;
+    }
+    .hero-counter-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 48px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      gap: 8px;
+      z-index: 5;
+      opacity: 0;
+      animation: fadeIn 0.8s 3.2s ease forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-section {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+      overflow: hidden;
+      background: var(--black-2);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 25s linear infinite;
+      gap: 0;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: flex; align-items: center; gap: 40px;
+      padding: 0 40px;
+      white-space: nowrap;
+    }
+    .marquee-item span {
+      font-size: 0.62rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .marquee-dot {
+      width: 4px; height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    /* ─── SECTION HEADER ─── */
+    .section-header {
+      margin-bottom: 80px;
+    }
+    .section-eyebrow {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 20px;
+    }
+    .section-eyebrow-line {
+      width: 40px; height: 1px;
+      background: var(--gold);
+    }
+    .section-eyebrow span {
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* ─── FEATURES ─── */
+    #features {
+      padding: 120px 6vw;
+      background: var(--black-2);
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .feature-card {
+      padding: 56px 48px;
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.6s ease;
+    }
+    .feature-card:hover { background: var(--surface-2); }
+    .feature-card:hover::before { width: 100%; }
+    .feature-icon {
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 32px;
+      opacity: 0.8;
+    }
+    .feature-num {
+      position: absolute; top: 32px; right: 32px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1;
+      opacity: 0.3;
+    }
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .feature-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    /* ─── GALLERY ─── */
+    #products {
+      padding: 120px 6vw;
+      background: var(--black);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 16px;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .gallery-item:nth-child(1) { grid-column: span 7; grid-row: span 2; min-height: 500px; }
+    .gallery-item:nth-child(2) { grid-column: span 5; min-height: 240px; }
+    .gallery-item:nth-child(3) { grid-column: span 5; min-height: 240px; }
+    .gallery-item:nth-child(4) { grid-column: span 4; min-height: 240px; }
+    .gallery-item:nth-child(5) { grid-column: span 4; min-height: 240px; }
+    .gallery-item:nth-child(6) { grid-column: span 4; min-height: 240px; }
+
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s ease;
+      filter: brightness(0.65) saturate(0.8);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.07);
+      filter: brightness(0.5) saturate(0.7);
+    }
+    .gallery-item-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 32px;
+      background: linear-gradient(to top, rgba(6,6,10,0.95) 0%, transparent 100%);
+      transform: translateY(8px);
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover .gallery-item-info { transform: translateY(0); }
+    .gallery-item-tag {
+      font-size: 0.58rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .gallery-item-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .gallery-item-arrow {
+      position: absolute; top: 28px; right: 28px;
+      width: 40px; height: 40px;
+      border: 1px solid rgba(201,169,110,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      color: var(--gold);
+      opacity: 0;
+      transform: translate(-4px, 4px);
+      transition: all 0.4s ease;
+    }
+    .gallery-item:hover .gallery-item-arrow {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      padding: 140px 6vw;
+      background: var(--black-2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-frame {
+      position: absolute;
+      top: -24px; left: -24px;
+      right: 24px; bottom: 24px;
+      border: 1px solid var(--border);
+      z-index: 0;
+    }
+    .about-img-frame-2 {
+      position: absolute;
+      top: 24px; left: 24px;
+      right: -24px; bottom: -24px;
+      border: 1px solid rgba(201,169,110,0.07);
+      z-index: 0;
+    }
+    .about-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: top;
+      filter: brightness(0.8) contrast(1.05) saturate(0.85);
+      position: relative; z-index: 1;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -32px; right: -32px;
+      width: 120px; height: 120px;
+      background: var(--gold);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 2;
+    }
+    .about-badge-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--black);
+      font-weight: 600;
+      line-height: 1;
+    }
+    .about-badge-text {
+      font-size: 0.5rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      opacity: 0.7;
+      text-align: center;
+      margin-top: 4px;
+    }
+    .about-content .section-header { margin-bottom: 40px; }
+    .about-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 2;
+      margin-bottom: 48px;
+    }
+    .about-stats {
+      display: flex; gap: 48px;
+      margin-bottom: 48px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .about-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      font-weight: 300;
+      line-height: 1;
+    }
+    .about-stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* ─── REVIEWS ─── */
+    #reviews {
+      padding: 120px 0;
+      background: var(--black);
+      overflow: hidden;
+    }
+    .reviews-header {
+      padding: 0 6vw;
+      margin-bottom: 72px;
+    }
+    .review-slider {
+      overflow: hidden;
+      width: 100%;
+    }
+    .review-track {
+      display: flex;
+      width: max-content;
+      animation: reviewSlide 28s linear infinite;
+      gap: 24px;
+      padding: 8px 0;
+    }
+    .review-track:hover { animation-play-state: paused; }
+    @keyframes reviewSlide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .review-card {
+      width: 360px;
+      flex-shrink: 0;
+      padding: 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      position: relative;
+      transition: border-color 0.3s ease;
+    }
+    .review-card:hover { border-color: rgba(201,169,110,0.4); }
+    .review-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      color: var(--gold);
+      line-height: 0.5;
+      opacity: 0.3;
+      margin-bottom: 24px;
+    }
+    .review-stars {
+      display: flex; gap: 4px;
+      margin-bottom: 24px;
+      font-size: 0.65rem;
+      color: var(--gold);
+    }
+    .review-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 36px;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+    }
+    .review-author {
+      display: flex; align-items: center; gap: 16px;
+    }
+    .review-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: grayscale(0.3);
+      border: 1px solid var(--border);
+    }
+    .review-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .review-role {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* ─── CTA ─── */
+    #cta {
+      padding: 160px 6vw;
+      background: var(--black-2);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .cta-bg {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 32px;
+      position: relative;
+    }
+    .cta-title em { font-style: italic; color: var(--gold); }
+    .cta-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 56px;
+      line-height: 2;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      padding: 120px 6vw;
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-info .section-header { margin-bottom: 56px; }
+    .contact-item {
+      display: flex; gap: 24px; align-items: flex-start;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-item:first-of-type { border-top: 1px solid var(--border); }
+    .contact-icon {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .contact-item-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .contact-item-value {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .contact-item-value strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* Review panel */
+    .rating-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 52px;
+    }
+    .rating-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rating-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      color: var(--gold);
+      font-weight: 300;
+      line-height: 1;
+    }
+    .rating-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .rating-stars { font-size: 1rem; color: var(--gold); }
+    .rating-review-card {
+      position: relative;
+    }
+    .rating-review-header {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 28px;
+    }
+    .rating-review-avatar {
+      width: 56px; height: 56px;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--black);
+      font-weight: 600;
+    }
+    .rating-review-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+    }
+    .rating-review-date {
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      letter-spacing: 0.15em;
+    }
+    .rating-review-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 60px 6vw 40px;
+      background: var(--black-2);
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between;
+      align-items: center;
+      padding-bottom: 40px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+    }
+    .footer-logo span { font-style: italic; }
+    .footer-tagline {
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+    .footer-socials {
+      display: flex; gap: 20px;
+    }
+    .footer-social {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+    }
+    .footer-social:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .footer-bottom {
+      display: flex; justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      color: var(--text-dim);
+    }
+    .footer-links {
+      display: flex; gap: 32px;
+    }
+    .footer-links a {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ─── REVEAL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      #home { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { min-height: 60vh; }
+      .hero-left { padding: 160px 6vw 80px; }
+      .hero-img-overlay { background: linear-gradient(to top, var(--black) 0%, transparent 40%); }
+      .hero-right { position: absolute; inset: 0; z-index: 1; }
+      .hero-left { z-index: 2; position: relative; min-height: 100vh; justify-content: center; }
+      .hero-counter { right: 6vw; bottom: 6vh; }
+      .hero-counter-num { font-size: 2.5rem; }
+      #about { grid-template-columns: 1fr; gap: 60px; }
+      .about-img-wrap { max-width: 480px; margin: 0 auto; }
+      #contact { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:nth-child(n) { grid-column: span 1 !important; min-height: 240px !important; grid-row: span 1 !important; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-mobile-btn { display: block; }
+      .footer-inner { flex-direction: column; gap: 28px; text-align: center; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      #about { padding: 80px 6vw; }
+      #contact { padding: 80px 6vw; }
+      .about-badge { display: none; }
+      .rating-panel { padding: 32px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-line"></div>
+    <div class="loader-text">A·T COSMETICS</div>
+    <div class="loader-sub">Luxury Beauty Collection</div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">A·T <span>Cosmetics</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Gallery</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta">Explore Beauty</button>
+    <button class="nav-mobile-btn" id="mobileMenuBtn"><i class="fa-solid fa-bars"></i></button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="nav-mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose"><i class="fa-solid fa-xmark"></i></button>
+    <a href="#home" class="mobile-link">Home</a>
+    <a href="#products" class="mobile-link">Gallery</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#reviews" class="mobile-link">Reviews</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span>Luxury Beauty Collection</span>
+      </div>
+      <h1 class="hero-title">
+        Elegance<br>
+        In Every<br>
+        <em>Touch</em>
+      </h1>
+      <p class="hero-desc">
+        Premium skincare, makeup and beauty essentials crafted for women who know their worth. Refined. Radiant. Timeless.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary">Discover Products</button>
+        <button class="btn-ghost">Explore Gallery</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1400&auto=format&fit=crop" alt="A.T Cosmetics" class="hero-img">
+      <div class="hero-img-overlay"></div>
+      <div class="hero-img-overlay-bottom"></div>
+    </div>
+    <div class="hero-counter">
+      <div class="hero-counter-num">10K+</div>
+      <div class="hero-counter-label">Happy Clients</div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item"><span>Luxury Skincare</span><div class="marquee-dot"></div></div>
+      <div class="marquee-item"><span>Premium Makeup</span><div class="marquee-dot"></div></div>
+      <div class="marquee-item"><span>Body Creams</span><div class="marquee-dot"></div></div>
+      <div class="marquee-item"><span>Roll Ons</span><div class="marquee-dot"></div></div>
+      <div class="marquee-item"><span>Fragrances</span><div class="marquee-dot"></div></div>
+      <div class="marquee-item"><span>Beauty Accessories</span><div class="marquee-dot"></div></div>
+      <div class="marquee-item"><span>Owerri's Finest</span><div class="marquee-dot"></div></div>
+      <!-- duplicate -->
+      <div class="marquee-item"><span>Luxury Skincare</span><div class="marquee-dot"></div></div>
+      <div class="marquee-item"><span>Premium Makeup</span><div class="marquee-dot"></div></div>
+      <div class="marquee-item"><span>Body Creams</span><div class="marquee-dot"></div></div>
+      <div class="marquee-item"><span>Roll Ons</span><div class="marquee-dot"></div></div>
+      <div class="marquee-item"><span>Fragrances</span><div class="marquee-dot"></div></div>
+      <div class="marquee-item"><span>Beauty Accessories</span><div class="marquee-dot"></div></div>
+      <div class="marquee-item"><span>Owerri's Finest</span><div class="marquee-dot"></div></div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-num">01</div>
+        <div class="feature-icon"><i class="fa-solid fa-gem"></i></div>
+        <h3 class="feature-title">Luxury Quality</h3>
+        <p class="feature-text">Premium beauty formulations crafted from high-end ingredients for a radiant, lasting glow that speaks for itself.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-num">02</div>
+        <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+        <h3 class="feature-title">Swift Delivery</h3>
+        <p class="feature-text">Your beauty essentials reach you safely and on time. Every order handled with the care and precision it deserves.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-num">03</div>
+        <div class="feature-icon"><i class="fa-solid fa-heart"></i></div>
+        <h3 class="feature-title">Customer Trust</h3>
+        <p class="feature-text">Thousands of beauty lovers trust A.T Cosmetics. Our products speak through the confidence of every woman who wears them.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="products">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span>Beauty Gallery</span>
+      </div>
+      <h2 class="section-title">Our Curated<br><em>Collection</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?q=80&w=1400&auto=format&fit=crop" alt="Body Creams">
+        <div class="gallery-item-info">
+          <div class="gallery-item-tag">Nourishment</div>
+          <div class="gallery-item-name">Body Creams</div>
+        </div>
+        <div class="gallery-item-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=1200&auto=format&fit=crop" alt="Roll Ons">
+        <div class="gallery-item-info">
+          <div class="gallery-item-tag">Fragrance</div>
+          <div class="gallery-item-name">Roll Ons</div>
+        </div>
+        <div class="gallery-item-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-3">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop" alt="Makeup Kits">
+        <div class="gallery-item-info">
+          <div class="gallery-item-tag">Beauty</div>
+          <div class="gallery-item-name">Makeup Kits</div>
+        </div>
+        <div class="gallery-item-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1200&auto=format&fit=crop" alt="Perfumes">
+        <div class="gallery-item-info">
+          <div class="gallery-item-tag">Luxury</div>
+          <div class="gallery-item-name">Perfumes</div>
+        </div>
+        <div class="gallery-item-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?q=80&w=1200&auto=format&fit=crop" alt="Skincare">
+        <div class="gallery-item-info">
+          <div class="gallery-item-tag">Glow</div>
+          <div class="gallery-item-name">Skincare</div>
+        </div>
+        <div class="gallery-item-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-3">
+        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=1200&auto=format&fit=crop" alt="Accessories">
+        <div class="gallery-item-info">
+          <div class="gallery-item-tag">Essentials</div>
+          <div class="gallery-item-name">Accessories</div>
+        </div>
+        <div class="gallery-item-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-frame"></div>
+      <div class="about-img-frame-2"></div>
+      <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1200&auto=format&fit=crop" alt="About A.T Cosmetics" class="about-img">
+      <div class="about-badge">
+        <div class="about-badge-num">250+</div>
+        <div class="about-badge-text">Products</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">
+          <div class="section-eyebrow-line"></div>
+          <span>About Us</span>
+        </div>
+        <h2 class="section-title">Beauty Inspired<br>By <em>Elegance</em></h2>
+      </div>
+      <p class="about-text reveal">
+        At A.T Cosmetics, we believe beauty should feel luxurious, empowering, and timeless. Our carefully curated collection blends refined elegance with modern beauty trends — every product a statement of who you are.
+      </p>
+      <div class="about-stats reveal">
+        <div>
+          <div class="about-stat-num">10K+</div>
+          <div class="about-stat-label">Happy Customers</div>
+        </div>
+        <div>
+          <div class="about-stat-num">250+</div>
+          <div class="about-stat-label">Luxury Products</div>
+        </div>
+        <div>
+          <div class="about-stat-num">5+</div>
+          <div class="about-stat-label">Years of Beauty</div>
+        </div>
+      </div>
+      <button class="btn-primary reveal">Discover Our Story</button>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="reviews-header reveal">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span>Client Reviews</span>
+      </div>
+      <h2 class="section-title">What They<br><em>Say</em></h2>
+    </div>
+    <div class="review-slider">
+      <div class="review-track">
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Absolutely love the products. My skin has never looked this radiant before — the quality is genuinely something else.</p>
+          <div class="review-author">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="review-avatar">
+            <div><div class="review-name">Sophia Lane</div><div class="review-role">Beauty Influencer</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Luxury packaging and incredible quality. I'm completely obsessed with the glow serum — it transformed my routine.</p>
+          <div class="review-author">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" class="review-avatar">
+            <div><div class="review-name">Emily Rose</div><div class="review-role">Model</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">The best cosmetics experience I've ever had. Everything — from the aesthetic to the product itself — feels truly premium.</p>
+          <div class="review-author">
+            <img src="https://randomuser.me/api/portraits/women/32.jpg" class="review-avatar">
+            <div><div class="review-name">Natalie Moore</div><div class="review-role">Fashion Stylist</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Top-tier products and exceptional customer service. A.T Cosmetics has become my go-to for everything beauty.</p>
+          <div class="review-author">
+            <img src="https://randomuser.me/api/portraits/women/22.jpg" class="review-avatar">
+            <div><div class="review-name">Jessica White</div><div class="review-role">Skincare Specialist</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Their perfumes and body creams smell so luxurious. Wearing them feels like a ritual, not just a routine.</p>
+          <div class="review-author">
+            <img src="https://randomuser.me/api/portraits/women/28.jpg" class="review-avatar">
+            <div><div class="review-name">Amanda Grey</div><div class="review-role">Beauty Blogger</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">From packaging to formula — everything feels elegant and classy. I recommend A.T Cosmetics to every woman I know.</p>
+          <div class="review-author">
+            <img src="https://randomuser.me/api/portraits/women/14.jpg" class="review-avatar">
+            <div><div class="review-name">Vanessa Cole</div><div class="review-role">Makeup Artist</div></div>
+          </div>
+        </div>
+        <!-- Duplicates for loop -->
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Absolutely love the products. My skin has never looked this radiant before — the quality is genuinely something else.</p>
+          <div class="review-author">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="review-avatar">
+            <div><div class="review-name">Sophia Lane</div><div class="review-role">Beauty Influencer</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Luxury packaging and incredible quality. I'm completely obsessed with the glow serum — it transformed my routine.</p>
+          <div class="review-author">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" class="review-avatar">
+            <div><div class="review-name">Emily Rose</div><div class="review-role">Model</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Top-tier products and exceptional customer service. A.T Cosmetics has become my go-to for everything beauty.</p>
+          <div class="review-author">
+            <img src="https://randomuser.me/api/portraits/women/22.jpg" class="review-avatar">
+            <div><div class="review-name">Jessica White</div><div class="review-role">Skincare Specialist</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="cta-bg"></div>
+    <h2 class="cta-title reveal">Glow With<br><em>Confidence</em></h2>
+    <p class="cta-sub reveal">Discover beauty products designed to make you feel luxurious, elegant, and completely unstoppable.</p>
+    <button class="btn-primary reveal">Discover Elegance</button>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-info">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">
+          <div class="section-eyebrow-line"></div>
+          <span>Visit Us</span>
+        </div>
+        <h2 class="section-title">Find Our<br><em>Store</em></h2>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <div class="contact-item-label">Store Address</div>
+          <div class="contact-item-value"><strong>Awibe Plaza</strong><br>1 Umez Eronini St, Owerri 460281<br>Imo State, Nigeria</div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+        <div>
+          <div class="contact-item-label">Phone Number</div>
+          <div class="contact-item-value"><strong>0703 357 4227</strong></div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+        <div>
+          <div class="contact-item-label">Opening Hours</div>
+          <div class="contact-item-value"><strong>Monday – Saturday</strong><br>Open until 7:00 PM</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rating-panel reveal">
+      <div class="rating-top">
+        <div>
+          <div class="rating-big">3.0</div>
+          <div class="rating-label">Google Rating</div>
+        </div>
+        <div>
+          <div class="rating-stars">★★★☆☆</div>
+          <div style="font-size:0.62rem;color:var(--text-dim);margin-top:8px;letter-spacing:0.2em;">GOOGLE REVIEWS</div>
+        </div>
+      </div>
+      <div class="rating-review-card">
+        <div class="rating-review-header">
+          <div class="rating-review-avatar">AT</div>
+          <div>
+            <div class="rating-review-name">AT Cosmetics Limited</div>
+            <div class="rating-review-date">8 months ago · Customer Review</div>
+          </div>
+        </div>
+        <div style="font-size:0.9rem;color:var(--gold);margin-bottom:20px;">★★★★★</div>
+        <p class="rating-review-text">Customers appreciate the luxury cosmetic collection, elegant environment, and premium beauty products available at A.T Cosmetics LTD.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">A·T <span>Cosmetics</span></div>
+        <div class="footer-tagline">Premium Beauty for Modern Elegance</div>
+      </div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="footer-social"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" class="footer-social"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" class="footer-social"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 A.T Cosmetics LTD. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+    document.querySelectorAll('a, button, .gallery-item').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        ring.style.width = '56px';
+        ring.style.height = '56px';
+        ring.style.borderColor = 'var(--gold)';
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.style.width = '32px';
+        ring.style.height = '32px';
+        ring.style.borderColor = 'rgba(201,169,110,0.5)';
+      });
+    });
+
+    // Loader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 2200);
+    });
+
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile menu
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.add('open');
+    });
+    document.getElementById('mobileClose').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.remove('open');
+    });
+    document.querySelectorAll('.mobile-link').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+  </script>
+</body>
+</html>
